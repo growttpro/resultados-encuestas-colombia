@@ -60,7 +60,7 @@ $('munForm').addEventListener('submit',async e=>{e.preventDefault();const {error
 $('surveyForm').addEventListener('submit',async e=>{e.preventDefault();const btn=$('saveSurvey');btn.disabled=true;clearMessage('msg');try{
  const payload={titulo:$('title').value.trim(),descripcion:$('description').value.trim()||null,municipio_id:Number($('municipio').value),categoria:$('category').value,fecha_trabajo_campo_inicio:$('startDate').value||null,fecha_trabajo_campo_fin:$('endDate').value||null,fecha_publicacion:$('publishDate').value||null,estado:$('state').value};
  const {data:survey,error}=await client.from('encuestas').insert(payload).select('id').single();if(error)throw error;
- const files=[{input:'pdf',column:'archivo_pdf_path'},{input:'excel',column:'archivo_excel_path'}];const patch={};
+ const files=[{input:'pdf',column:'ruta_archivo_pdf'},{input:'excel',column:'ruta_archivo_excel'}];const patch={};
  for(const item of files){const file=$(item.input).files[0];if(!file)continue;if(file.size>50*1024*1024)throw new Error('El archivo '+file.name+' supera los 50 MB.');const path='encuestas/'+survey.id+'/'+crypto.randomUUID()+'-'+file.name.replace(/[^a-zA-Z0-9._-]/g,'_');const {error:upErr}=await client.storage.from('informes-encuestas').upload(path,file,{upsert:false});if(upErr)throw upErr;patch[item.column]=path}
  if(Object.keys(patch).length){const {error:updateErr}=await client.from('encuestas').update(patch).eq('id',survey.id);if(updateErr)throw updateErr}
  $('surveyForm').reset();message('msg','Encuesta guardada correctamente.');await loadSurveys();
