@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Administración | Resultados de Encuestas Colombia</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+:root{--navy:#10213b;--green:#147c68;--gold:#e5b84f;--bg:#f3f6fa;--ink:#1b2a40;--muted:#68778c;--line:#e1e7ef}*{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:Arial,sans-serif;color:var(--ink)}header{background:var(--navy);color:white;padding:18px 24px}.brand{font-weight:800;letter-spacing:.02em}.brand span{color:var(--gold)}main{max-width:1050px;margin:32px auto;padding:0 18px}.panel{background:white;border:1px solid var(--line);border-radius:14px;padding:24px;margin-bottom:18px;box-shadow:0 8px 24px #10213b0a}h1,h2{color:var(--navy)}h1{font-size:26px}h2{font-size:19px;margin-top:0}.muted{color:var(--muted);font-size:13px;line-height:1.5}.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.field{display:flex;flex-direction:column;gap:6px;margin:10px 0}label{font-size:13px;font-weight:700}input,select,textarea{width:100%;padding:11px;border:1px solid #cfd8e3;border-radius:8px;font:inherit;background:white}textarea{min-height:75px}button{background:var(--green);color:white;border:0;border-radius:8px;padding:12px 17px;font-weight:700;cursor:pointer}button.secondary{background:#eaf0f6;color:var(--navy)}button:disabled{opacity:.5;cursor:wait}.actions{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.status{padding:11px 13px;border-radius:8px;background:#eef4f8;color:var(--navy);font-size:13px;margin:12px 0}.hidden{display:none!important}.row{display:flex;justify-content:space-between;gap:12px;align-items:center;border-bottom:1px solid var(--line);padding:12px 0}.pill{font-size:11px;background:#e8f5f0;color:var(--green);padding:5px 9px;border-radius:20px;font-weight:700}small{color:var(--muted)}@media(max-width:680px){.grid{grid-template-columns:1fr}.panel{padding:17px}}
+</style>
+</head>
+<body>
+<header><div class="brand">RESULTADOS DE <span>ENCUESTAS</span> COLOMBIA · ADMINISTRACIÓN</div></header>
+<main>
+<section id="login" class="panel">
+<h1>Acceso administrativo</h1><p class="muted">Ingresa con el correo y la contraseña del usuario que registraste en Supabase.</p>
+<form id="loginForm"><div class="field"><label>Correo electrónico</label><input id="email" type="email" autocomplete="username" required></div><div class="field"><label>Contraseña</label><input id="password" type="password" autocomplete="current-password" required></div><button id="loginBtn">Iniciar sesión</button></form>
+<div id="loginMsg" class="status hidden" role="status"></div>
+</section>
+<section id="dashboard" class="hidden">
+<div class="panel"><div class="actions" style="justify-content:space-between"><div><h1 style="margin:0">Panel de administración</h1><p id="who" class="muted"></p></div><button id="logoutBtn" class="secondary">Cerrar sesión</button></div><div id="msg" class="status hidden" role="status"></div></div>
+<div class="panel"><h2>1. Crear departamento y municipio</h2><p class="muted">Registra primero el departamento y después sus municipios. Evita duplicar nombres.</p>
+<div class="grid"><form id="deptForm"><div class="field"><label>Nuevo departamento</label><input id="deptName" required placeholder="Ej. Cundinamarca"></div><button>Agregar departamento</button></form>
+<form id="munForm"><div class="field"><label>Departamento</label><select id="munDept" required><option value="">Seleccionar departamento</option></select></div><div class="field"><label>Nuevo municipio</label><input id="munName" required placeholder="Ej. Zipaquirá"></div><button>Agregar municipio</button></form></div></div>
+<div class="panel"><h2>2. Registrar una encuesta</h2>
+<form id="surveyForm">
+<div class="field"><label>Título del estudio</label><input id="title" required placeholder="Ej. Encuesta de intención de voto - Tenjo"></div>
+<div class="field"><label>Descripción</label><textarea id="description" placeholder="Resumen breve del estudio"></textarea></div>
+<div class="grid"><div class="field"><label>Municipio</label><select id="municipio" required><option value="">Seleccionar municipio</option></select></div><div class="field"><label>Categoría</label><select id="category" required><option value="Intención de voto">Intención de voto</option><option value="Percepción ciudadana">Percepción ciudadana</option><option value="Gestión pública">Gestión pública</option><option value="Otro estudio">Otro estudio</option></select></div></div>
+<div class="grid"><div class="field"><label>Inicio del trabajo de campo</label><input id="startDate" type="date"></div><div class="field"><label>Fin del trabajo de campo</label><input id="endDate" type="date"></div></div>
+<div class="field"><label>Fecha de publicación</label><input id="publishDate" type="date"></div>
+<div class="grid"><div class="field"><label>Informe PDF (máximo 50 MB)</label><input id="pdf" type="file" accept="application/pdf"></div><div class="field"><label>Base Excel (máximo 50 MB)</label><input id="excel" type="file" accept=".xlsx,.xls,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.ms-excel"></div></div>
+<div class="field"><label>Estado inicial</label><select id="state"><option value="borrador">Guardar como borrador</option><option value="publicada">Publicar encuesta</option></select></div>
+<p class="muted">Los documentos se guardan en el depósito privado. La publicación del registro no hace públicos los archivos.</p>
+<button id="saveSurvey">Guardar encuesta</button></form></div>
+<div class="panel"><div class="actions" style="justify-content:space-between"><h2 style="margin:0">3. Encuestas registradas</h2><button id="refreshBtn" class="secondary">Actualizar lista</button></div><div id="surveyList" class="muted">Cargando…</div></div>
+</section>
+</main>
+<script>
+const SUPABASE_URL = "https://gqyvvildsziglkkuqquv.supabase.co";
+const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_1PxwVZBtMfFlG4QS8jZ6Ag_PrJVvnaj";
+const client = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
+const $ = id => document.getElementById(id);
+function message(id,text){$(id).textContent=text;$(id).classList.remove('hidden')}
+function clearMessage(id){$(id).classList.add('hidden')}
+function safe(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+async function isAdmin(user){const {data,error}=await client.from('administradores').select('user_id').eq('user_id',user.id).maybeSingle();if(error)throw error;return !!data}
+async function loadCatalogs(){
+ const [d,m]=await Promise.all([client.from('departamentos').select('id,nombre').eq('activo',true).order('nombre'),client.from('municipios').select('id,nombre,departamento_id').eq('activo',true).order('nombre')]);
+ if(d.error)throw d.error;if(m.error)throw m.error;
+ $('munDept').innerHTML='<option value="">Seleccionar departamento</option>'+d.data.map(x=>'<option value="'+x.id+'">'+safe(x.nombre)+'</option>').join('');
+ $('municipio').innerHTML='<option value="">Seleccionar municipio</option>'+m.data.map(x=>'<option value="'+x.id+'">'+safe(x.nombre)+'</option>').join('');
+}
+async function loadSurveys(){const {data,error}=await client.from('encuestas').select('id,titulo,categoria,estado,fecha_publicacion,created_at').order('created_at',{ascending:false});if(error)throw error;$('surveyList').innerHTML=data.length?data.map(x=>'<div class="row"><div><b>'+safe(x.titulo)+'</b><br><small>'+safe(x.categoria)+' · '+safe(x.fecha_publicacion||'Sin fecha de publicación')+'</small></div><span class="pill">'+safe(x.estado)+'</span></div>').join(''):'Todavía no hay encuestas registradas.'}
+async function showDashboard(user){$('login').classList.add('hidden');$('dashboard').classList.remove('hidden');$('who').textContent='Sesión iniciada: '+user.email;await loadCatalogs();await loadSurveys()}
+async function checkSession(){const {data}=await client.auth.getSession();if(data.session){try{if(await isAdmin(data.session.user))await showDashboard(data.session.user);else{await client.auth.signOut();$('login').classList.remove('hidden');message('loginMsg','Tu cuenta no tiene permisos de administración.');}}catch(e){message('loginMsg','No se pudo validar el administrador: '+e.message)}}}
+$('loginForm').addEventListener('submit',async e=>{e.preventDefault();$('loginBtn').disabled=true;clearMessage('loginMsg');const {data,error}=await client.auth.signInWithPassword({email:$('email').value.trim(),password:$('password').value});$('loginBtn').disabled=false;if(error){message('loginMsg','No se pudo iniciar sesión. Verifica el correo y la contraseña. '+error.message);return}try{if(!await isAdmin(data.user)){await client.auth.signOut();message('loginMsg','La cuenta inició sesión, pero no está autorizada como administradora.');return}await showDashboard(data.user)}catch(err){message('loginMsg','Error al validar permisos: '+err.message)}});
+$('logoutBtn').addEventListener('click',async()=>{await client.auth.signOut();$('dashboard').classList.add('hidden');$('login').classList.remove('hidden');$('password').value=''});
+$('deptForm').addEventListener('submit',async e=>{e.preventDefault();const name=$('deptName').value.trim();const {error}=await client.from('departamentos').insert({nombre:name});if(error){message('msg','No se pudo agregar el departamento: '+error.message);return}$('deptName').value='';message('msg','Departamento agregado.');await loadCatalogs()});
+$('munForm').addEventListener('submit',async e=>{e.preventDefault();const {error}=await client.from('municipios').insert({departamento_id:Number($('munDept').value),nombre:$('munName').value.trim()});if(error){message('msg','No se pudo agregar el municipio: '+error.message);return}$('munName').value='';message('msg','Municipio agregado.');await loadCatalogs()});
+$('surveyForm').addEventListener('submit',async e=>{e.preventDefault();const btn=$('saveSurvey');btn.disabled=true;clearMessage('msg');try{
+ const payload={titulo:$('title').value.trim(),descripcion:$('description').value.trim()||null,municipio_id:Number($('municipio').value),categoria:$('category').value,fecha_trabajo_campo_inicio:$('startDate').value||null,fecha_trabajo_campo_fin:$('endDate').value||null,fecha_publicacion:$('publishDate').value||null,estado:$('state').value};
+ const {data:survey,error}=await client.from('encuestas').insert(payload).select('id').single();if(error)throw error;
+ const files=[{input:'pdf',column:'archivo_pdf_path'},{input:'excel',column:'archivo_excel_path'}];const patch={};
+ for(const item of files){const file=$(item.input).files[0];if(!file)continue;if(file.size>50*1024*1024)throw new Error('El archivo '+file.name+' supera los 50 MB.');const path='encuestas/'+survey.id+'/'+crypto.randomUUID()+'-'+file.name.replace(/[^a-zA-Z0-9._-]/g,'_');const {error:upErr}=await client.storage.from('informes-encuestas').upload(path,file,{upsert:false});if(upErr)throw upErr;patch[item.column]=path}
+ if(Object.keys(patch).length){const {error:updateErr}=await client.from('encuestas').update(patch).eq('id',survey.id);if(updateErr)throw updateErr}
+ $('surveyForm').reset();message('msg','Encuesta guardada correctamente.');await loadSurveys();
+ }catch(err){message('msg','No se pudo completar el registro: '+err.message+' Si la encuesta se creó, revisa la lista antes de volver a intentarlo.')}finally{btn.disabled=false}});
+$('refreshBtn').addEventListener('click',async()=>{try{await loadSurveys();message('msg','Lista actualizada.')}catch(e){message('msg','Error al actualizar: '+e.message)}});
+checkSession();
+</script>
+</body></html>
