@@ -2,52 +2,59 @@
 <html lang="es">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Página de consulta municipal de resultados y estudios.">
 <title>Resultados municipales | Resultados de Encuestas Colombia</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--green:#15513f;--gold:#d9ad50;--ink:#1d2c39;--muted:#667581;--bg:#f7f6f1;--line:#e3e7e2;--soft:#eaf2ed}
+:root{--accent:#15513f;--gold:#d9ad50;--ink:#1d2c39;--muted:#667581;--bg:#f7f6f1;--line:#e3e7e2;--soft:#eaf2ed;--footer:#103b2e}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:'DM Sans',sans-serif}
-.wrap{max-width:980px;margin:auto;padding:0 22px}header{background:white;border-bottom:1px solid var(--line)}
-.nav{height:70px;display:flex;align-items:center;justify-content:space-between}.brand{font:800 15px Manrope;color:var(--green)}
-a{color:var(--green);font-weight:700;text-decoration:none;font-size:13px}.hero{background:var(--green);color:white;padding:50px 0}
+.wrap{max-width:1000px;margin:auto;padding:0 22px}header{background:white;border-bottom:1px solid var(--line)}
+.nav{min-height:68px;display:flex;align-items:center;justify-content:space-between;gap:16px}.brand{font:800 15px Manrope;color:var(--accent)}
+a{color:var(--accent);font-weight:700;text-decoration:none;font-size:13px}.hero{background:var(--accent);color:white;padding:48px 0}
 .eyebrow{color:var(--gold);font-size:11px;font-weight:800;letter-spacing:.16em;text-transform:uppercase}
-h1{font:800 clamp(32px,5vw,48px)/1.1 Manrope;margin:15px 0 8px}.location{color:var(--soft)}
-main{padding:35px 0 60px}.panel{background:white;border:1px solid var(--line);border-radius:14px;padding:25px;margin-bottom:18px}
-.panel h2{font:800 22px Manrope;color:var(--green);margin:0 0 12px}.panel p{font-size:14px;color:var(--muted);line-height:1.7}
-.chart-placeholder{min-height:270px;border:1px dashed #b9c9be;border-radius:10px;display:flex;align-items:center;justify-content:center;text-align:center;padding:25px;color:var(--muted);background:#fbfcfa}
-.meta{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.meta div{background:var(--soft);padding:14px;border-radius:9px;font-size:13px}.meta b{display:block;color:var(--green);margin-bottom:5px}
-footer{background:#103b2e;color:#d9e7df;padding:24px 0;font-size:11px}
-@media(max-width:650px){.meta{grid-template-columns:1fr}.hero{padding:38px 0}}
+h1{font:800 clamp(32px,5vw,48px)/1.1 Manrope;margin:15px 0 8px}.location{color:#e4eee8}
+main{padding:32px 0 58px}.panel{background:white;border:1px solid var(--line);border-radius:16px;padding:clamp(18px,3vw,28px);margin-bottom:18px;box-shadow:0 8px 24px #193a2b06}
+.panel h2{font:800 22px Manrope;color:var(--accent);margin:0 0 10px}.panel p{font-size:14px;color:var(--muted);line-height:1.7}
+.chart-empty{border:1px dashed #b9c9be;border-radius:12px;padding:26px 20px;text-align:center;color:var(--muted);background:#fbfcfa;line-height:1.6}
+.chart-empty strong{display:block;color:var(--accent);font:700 17px Manrope;margin-bottom:6px}
+.chart-list{display:grid;gap:16px;margin-top:24px}
+.chart-row{display:grid;grid-template-columns:minmax(130px,220px) 1fr minmax(85px,110px);align-items:center;gap:14px}
+.chart-name{font-size:14px;font-weight:600;overflow-wrap:anywhere}
+.track{height:22px;border-radius:7px;background:#edf0f2;overflow:hidden}
+.bar{height:100%;width:0;border-radius:7px;background:var(--accent);transition:width .4s ease}
+.chart-value{text-align:right;font-size:13px;font-weight:700;font-variant-numeric:tabular-nums}
+.meta{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.meta div{background:var(--soft);padding:14px;border-radius:10px;font-size:13px}.meta b{display:block;color:var(--accent);margin-bottom:5px}
+footer{background:var(--footer);color:#d9e7df;padding:24px 0;font-size:11px}
+@media(max-width:650px){.meta{grid-template-columns:1fr}.hero{padding:38px 0}.chart-row{grid-template-columns:1fr 76px;gap:8px}.track{grid-column:1/-1;grid-row:2}.chart-value{grid-column:2;grid-row:1}.nav{align-items:flex-start;padding-top:18px;padding-bottom:18px}.brand{max-width:65%}}
 </style>
 </head>
 <body>
 <header><div class="wrap nav"><div class="brand">RESULTADOS DE ENCUESTAS COLOMBIA</div><a href="index.html">← Volver a municipios</a></div></header>
-<section class="hero"><div class="wrap"><div class="eyebrow">Resultados municipales</div><h1 id="municipio">Municipio</h1><div class="location" id="departamento">Departamento</div></div></section>
+<section class="hero"><div class="wrap"><div class="eyebrow">Consulta municipal</div><h1 id="municipio">Municipio</h1><div class="location" id="departamento">Cundinamarca, Colombia</div></div></section>
 <main><div class="wrap">
-<section class="panel"><h2>Resultados</h2><p>Esta sección está preparada para mostrar un gráfico de barras con las cifras del estudio cuando el contenido esté autorizado y listo para publicación.</p><div class="chart-placeholder"><div><strong>Gráfica de resultados</strong><br><br>Se incorporará aquí el gráfico correspondiente al municipio.<br><small>Esta página de plantilla no contiene cifras ni resultados reales.</small></div></div></section>
-<section class="panel"><h2>Ficha metodológica</h2><div class="meta"><div><b>Fecha del estudio</b>Por incorporar</div><div><b>Universo y muestra</b>Por incorporar</div><div><b>Metodología</b>Por incorporar</div><div><b>Fuente y responsable del estudio</b>Por definir para publicación</div></div><p>La información metodológica y los datos deberán verificarse antes de publicar resultados.</p></section>
+<section class="panel"><h2 id="chartTitle">Resultados del estudio</h2><p id="chartSubtitle">Resumen gráfico de los datos disponibles para este municipio.</p>
+<div id="chart" class="chart-empty"><strong>Gráfico de resultados</strong>Este apartado está listo para mostrar barras, nombres y porcentajes cuando se incorporen datos validados y autorizados.</div></section>
+<section class="panel"><h2>Información del estudio</h2><div class="meta"><div><b>Fecha de realización</b><span id="studyDate">Pendiente de completar</span></div><div><b>Total de respuestas</b><span id="sampleSize">Pendiente de completar</span></div><div><b>Tipo de estudio</b><span id="studyType">Pendiente de completar</span></div><div><b>Ficha metodológica</b><span id="methodology">Pendiente de completar</span></div></div><p>Los resultados deben leerse junto con la información metodológica y el contexto de realización del estudio.</p></section>
 </div></main>
-<footer><div class="wrap">Resultados de Encuestas Colombia · Página municipal de consulta</div></footer>
+<footer><div class="wrap">Resultados de Encuestas Colombia · Consulta municipal</div></footer>
 <script>
-const params=new URLSearchParams(location.search);
-const key=(params.get('m')||'').toLowerCase();
+const params=new URLSearchParams(location.search),key=(params.get('m')||'').toLowerCase();
 const places={
- chia:{name:'Chía',department:'Cundinamarca',theme:{green:'#15513f',gold:'#d9ad50',soft:'#eaf2ed',footer:'#103b2e'}},
- tabio:{name:'Tabio',department:'Cundinamarca',theme:{green:'#244b78',gold:'#e0b45e',soft:'#eaf0f7',footer:'#173451'}},
- tenjo:{name:'Tenjo',department:'Cundinamarca',theme:{green:'#3e6840',gold:'#d9ad50',soft:'#edf3e9',footer:'#29472b'}},
- zipaquira:{name:'Zipaquirá',department:'Cundinamarca',theme:{green:'#6b3c68',gold:'#d9b66c',soft:'#f3eaf2',footer:'#472743'}},
- sopo:{name:'Sopó',department:'Cundinamarca',theme:{green:'#285e68',gold:'#e0bd66',soft:'#e8f2f3',footer:'#194149'}},
- cajica:{name:'Cajicá',department:'Cundinamarca',theme:{green:'#8a4b25',gold:'#e5bb66',soft:'#f7eee5',footer:'#5c321b'}}
+ chia:{name:'Chía',accent:'#15513f',gold:'#d9ad50',soft:'#eaf2ed',footer:'#103b2e'},
+ tabio:{name:'Tabio',accent:'#244b78',gold:'#e0b45e',soft:'#eaf0f7',footer:'#173451'},
+ tenjo:{name:'Tenjo',accent:'#3e6840',gold:'#d9ad50',soft:'#edf3e9',footer:'#29472b'},
+ zipaquira:{name:'Zipaquirá',accent:'#6b3c68',gold:'#d9b66c',soft:'#f3eaf2',footer:'#472743'},
+ sopo:{name:'Sopó',accent:'#285e68',gold:'#e0bd66',soft:'#e8f2f3',footer:'#194149'},
+ cajica:{name:'Cajicá',accent:'#8a4b25',gold:'#e5bb66',soft:'#f7eee5',footer:'#5c321b'}
 };
-const place=places[key]||{name:'Municipio',department:'Colombia',theme:places.chia.theme};
-document.documentElement.style.setProperty('--green',place.theme.green);
-document.documentElement.style.setProperty('--gold',place.theme.gold);
-document.documentElement.style.setProperty('--soft',place.theme.soft);
-document.documentElement.style.setProperty('--footer',place.theme.footer);
-document.querySelector('footer').style.background=place.theme.footer;
+const place=places[key]||{name:'Municipio',accent:places.chia.accent,gold:places.chia.gold,soft:places.chia.soft,footer:places.chia.footer};
+document.documentElement.style.setProperty('--accent',place.accent);
+document.documentElement.style.setProperty('--gold',place.gold);
+document.documentElement.style.setProperty('--soft',place.soft);
+document.documentElement.style.setProperty('--footer',place.footer);
 document.getElementById('municipio').textContent=place.name;
-document.getElementById('departamento').textContent=place.department;
 document.title=place.name+' | Resultados de Encuestas Colombia';
+/* Incorporar datos aprobados en el objeto de cada municipio antes de publicarlos. */
 </script>
 </body></html>
