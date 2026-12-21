@@ -6,17 +6,17 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--green:#15513f;--gold:#d9ad50;--ink:#1d2c39;--muted:#667581;--bg:#f7f6f1;--line:#e3e7e2}
+:root{--green:#15513f;--gold:#d9ad50;--ink:#1d2c39;--muted:#667581;--bg:#f7f6f1;--line:#e3e7e2;--soft:#eaf2ed}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:'DM Sans',sans-serif}
 .wrap{max-width:980px;margin:auto;padding:0 22px}header{background:white;border-bottom:1px solid var(--line)}
 .nav{height:70px;display:flex;align-items:center;justify-content:space-between}.brand{font:800 15px Manrope;color:var(--green)}
 a{color:var(--green);font-weight:700;text-decoration:none;font-size:13px}.hero{background:var(--green);color:white;padding:50px 0}
-.eyebrow{color:#f0cf83;font-size:11px;font-weight:800;letter-spacing:.16em;text-transform:uppercase}
-h1{font:800 clamp(32px,5vw,48px)/1.1 Manrope;margin:15px 0 8px}.location{color:#d9e7df}
+.eyebrow{color:var(--gold);font-size:11px;font-weight:800;letter-spacing:.16em;text-transform:uppercase}
+h1{font:800 clamp(32px,5vw,48px)/1.1 Manrope;margin:15px 0 8px}.location{color:var(--soft)}
 main{padding:35px 0 60px}.panel{background:white;border:1px solid var(--line);border-radius:14px;padding:25px;margin-bottom:18px}
 .panel h2{font:800 22px Manrope;color:var(--green);margin:0 0 12px}.panel p{font-size:14px;color:var(--muted);line-height:1.7}
 .chart-placeholder{min-height:270px;border:1px dashed #b9c9be;border-radius:10px;display:flex;align-items:center;justify-content:center;text-align:center;padding:25px;color:var(--muted);background:#fbfcfa}
-.meta{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.meta div{background:#f5f7f4;padding:14px;border-radius:9px;font-size:13px}.meta b{display:block;color:var(--green);margin-bottom:5px}
+.meta{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.meta div{background:var(--soft);padding:14px;border-radius:9px;font-size:13px}.meta b{display:block;color:var(--green);margin-bottom:5px}
 footer{background:#103b2e;color:#d9e7df;padding:24px 0;font-size:11px}
 @media(max-width:650px){.meta{grid-template-columns:1fr}.hero{padding:38px 0}}
 </style>
@@ -32,8 +32,20 @@ footer{background:#103b2e;color:#d9e7df;padding:24px 0;font-size:11px}
 <script>
 const params=new URLSearchParams(location.search);
 const key=(params.get('m')||'').toLowerCase();
-const places={chia:{name:'Chía',department:'Cundinamarca'},tabio:{name:'Tabio',department:'Cundinamarca'}};
-const place=places[key]||{name:'Municipio',department:'Colombia'};
+const places={
+ chia:{name:'Chía',department:'Cundinamarca',theme:{green:'#15513f',gold:'#d9ad50',soft:'#eaf2ed',footer:'#103b2e'}},
+ tabio:{name:'Tabio',department:'Cundinamarca',theme:{green:'#244b78',gold:'#e0b45e',soft:'#eaf0f7',footer:'#173451'}},
+ zipaquira:{name:'Zipaquirá',department:'Cundinamarca',theme:{green:'#6b3c68',gold:'#d9b66c',soft:'#f3eaf2',footer:'#472743'}},
+ cota:{name:'Cota',department:'Cundinamarca',theme:{green:'#8a4b25',gold:'#e5bb66',soft:'#f7eee5',footer:'#5c321b'}},
+ tenjo:{name:'Tenjo',department:'Cundinamarca',theme:{green:'#3e6840',gold:'#d9ad50',soft:'#edf3e9',footer:'#29472b'}},
+ ubate:{name:'Ubaté',department:'Cundinamarca',theme:{green:'#285e68',gold:'#e0bd66',soft:'#e8f2f3',footer:'#194149'}}
+};
+const place=places[key]||{name:'Municipio',department:'Colombia',theme:places.chia.theme};
+document.documentElement.style.setProperty('--green',place.theme.green);
+document.documentElement.style.setProperty('--gold',place.theme.gold);
+document.documentElement.style.setProperty('--soft',place.theme.soft);
+document.documentElement.style.setProperty('--footer',place.theme.footer);
+document.querySelector('footer').style.background=place.theme.footer;
 document.getElementById('municipio').textContent=place.name;
 document.getElementById('departamento').textContent=place.department;
 document.title=place.name+' | Resultados de Encuestas Colombia';
