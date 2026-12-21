@@ -1,20 +1,50 @@
 <!doctype html>
 <html lang="es">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Portal independiente para consultar estudios de opinión y encuestas en Colombia.">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Consulta estudios y resultados disponibles por municipio en Colombia.">
 <title>Resultados de Encuestas Colombia</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--navy:#10213b;--gold:#e5b84f;--green:#147c68;--ink:#1b2a40;--muted:#68778c;--bg:#f3f6fa;--line:#e1e7ef}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:'DM Sans',sans-serif}.wrap{max-width:1120px;margin:auto;padding:0 22px}header{background:white;border-bottom:1px solid var(--line)}.nav{height:76px;display:flex;align-items:center;justify-content:space-between}.brand{font:800 16px Manrope;color:var(--navy)}.brand span{color:var(--green)}nav a{margin-left:22px;color:#56657a;text-decoration:none;font-size:13px;font-weight:700}.hero{background:linear-gradient(115deg,#10213b,#233d5d);color:white;padding:70px 0}.hero .wrap{display:grid;grid-template-columns:1.2fr .8fr;gap:36px;align-items:center}.eyebrow{color:var(--gold);font-size:11px;font-weight:800;letter-spacing:.16em;text-transform:uppercase}.hero h1{font:800 clamp(34px,5vw,56px)/1.08 Manrope;margin:18px 0}.hero h1 em{color:var(--gold);font-style:normal}.hero p{color:#d4dfec;line-height:1.7;max-width:600px}.hero img{width:100%;height:290px;object-fit:cover;border-radius:18px;box-shadow:0 22px 55px #0004}.btn{display:inline-block;background:var(--gold);color:#14233b;padding:13px 19px;border-radius:9px;text-decoration:none;font-weight:800;font-size:13px;margin-top:15px}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:-25px;position:relative}.stat,.card,.feature{background:white;border:1px solid var(--line);border-radius:14px;padding:20px;box-shadow:0 8px 25px #12233b0a}.stat b{display:block;color:var(--navy);font:800 20px Manrope}.stat small{color:var(--muted)}section{padding:55px 0}.heading{margin-bottom:23px}.heading small{color:var(--green);font-weight:800;letter-spacing:.14em;text-transform:uppercase}.heading h2{font:800 29px Manrope;color:var(--navy);margin:8px 0}.heading p{color:var(--muted);font-size:14px}.features{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.feature h3{font:700 16px Manrope;color:var(--navy)}.feature p{font-size:13px;line-height:1.65;color:var(--muted)}.catalog{background:#eaf0f6}.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.card{padding:0;overflow:hidden}.card img{width:100%;height:155px;object-fit:cover}.card div{padding:18px}.tag{display:inline-block;background:#e8f5f0;color:var(--green);border-radius:20px;padding:5px 9px;font-size:10px;font-weight:800}.card h3{font:700 16px Manrope;color:var(--navy)}.card p{font-size:12px;line-height:1.6;color:var(--muted)}.note{font-size:11px;color:var(--muted);margin-top:18px}.banner{background:var(--navy);color:white;border-radius:18px;padding:30px;display:flex;justify-content:space-between;align-items:center;gap:20px}.banner h2{font:800 23px Manrope;margin:0 0 8px}.banner p{font-size:13px;color:#d1dbea;margin:0}footer{background:#0b172a;color:#d4deeb;padding:30px 0;font-size:11px}footer .wrap{display:flex;justify-content:space-between;gap:20px}@media(max-width:760px){.hero .wrap{grid-template-columns:1fr}.hero img{height:210px}nav{display:none}.stats,.features,.cards{grid-template-columns:1fr}.banner{display:block}.stats{margin-top:15px}footer .wrap{display:block}}
-</style></head>
+:root{--green:#15513f;--gold:#d9ad50;--ink:#1d2c39;--muted:#667581;--bg:#f7f6f1;--line:#e3e7e2;--white:#fff}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:'DM Sans',sans-serif}
+.wrap{max-width:1080px;margin:auto;padding:0 22px}
+header{background:var(--white);border-bottom:1px solid var(--line)}
+.nav{height:76px;display:flex;align-items:center;justify-content:space-between}
+.brand{font:800 16px Manrope;color:var(--green);letter-spacing:.02em}
+.nav-note{font-size:12px;color:var(--muted)}
+.hero{background:var(--green);color:white;padding:65px 0 58px}
+.eyebrow{color:#f0cf83;font-size:11px;font-weight:800;letter-spacing:.16em;text-transform:uppercase}
+h1{font:800 clamp(32px,5vw,52px)/1.12 Manrope;margin:16px 0}
+.hero p{max-width:650px;color:#d9e7df;line-height:1.7;font-size:16px}
+main{padding:48px 0 65px}
+.heading small{color:var(--green);font-weight:800;letter-spacing:.14em;text-transform:uppercase}
+.heading h2{font:800 28px Manrope;margin:8px 0;color:var(--green)}
+.heading p{color:var(--muted);font-size:14px;line-height:1.6}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:28px}
+.card{background:white;border:1px solid var(--line);border-radius:14px;padding:22px;box-shadow:0 8px 24px #193a2b08}
+.card .region{font-size:11px;color:var(--green);font-weight:800;text-transform:uppercase;letter-spacing:.08em}
+.card h3{font:700 20px Manrope;margin:10px 0 8px}
+.card p{font-size:13px;color:var(--muted);line-height:1.6}
+.card a{display:inline-block;margin-top:12px;color:var(--green);font-size:13px;font-weight:800;text-decoration:none}
+.card a:hover{text-decoration:underline}
+.empty{border:1px dashed #b9c9be;background:#fff;border-radius:14px;padding:28px;margin-top:28px;color:var(--muted);font-size:14px;line-height:1.7}
+footer{background:#103b2e;color:#d9e7df;padding:25px 0;font-size:11px}
+footer .wrap{display:flex;justify-content:space-between;gap:18px}
+@media(max-width:720px){.grid{grid-template-columns:1fr}.hero{padding:48px 0}footer .wrap{display:block}}
+</style>
+</head>
 <body>
-<header><div class="wrap nav"><div class="brand">RESULTADOS DE <span>ENCUESTAS</span> COLOMBIA</div><nav><a href="#encuestas">Encuestas</a><a href="#cundinamarca">Cundinamarca</a><a href="#metodologia">Metodología</a><a href="registro.html">Mi cuenta</a></nav></div></header>
-<main><section class="hero"><div class="wrap"><div><div class="eyebrow">Información · Opinión · Territorio</div><h1>La opinión ciudadana, <em>con datos</em>.</h1><p>Un espacio independiente para consultar estudios de opinión, resultados de encuestas y fichas técnicas de diferentes regiones de Colombia.</p><a class="btn" href="#encuestas">Explorar estudios ↓</a> <a class="btn" style="background:white;color:#10213b;margin-left:8px" href="registro.html">Crear cuenta</a></div><img src="https://images.unsplash.com/photo-1532996122724-e3c354a0b15b?auto=format&fit=crop&w=1000&q=85" alt="Paisaje colombiano de montaña"></div></section>
-<div class="wrap stats"><div class="stat"><b>Colombia</b><small>Cobertura nacional</small></div><div class="stat"><b>Cundinamarca</b><small>Sección regional destacada</small></div><div class="stat"><b>Transparencia</b><small>Ficha técnica y metodología</small></div></div>
-<section id="cundinamarca"><div class="wrap"><div class="heading"><small>Región destacada</small><h2>Cundinamarca, municipio a municipio</h2><p>Un espacio para consultar estudios locales y conocer la opinión de los territorios.</p></div><div class="features"><article class="feature"><h3>Resultados municipales</h3><p>Consulta estudios organizados por municipio, fecha y tema de investigación.</p></article><article class="feature"><h3>Intención de voto</h3><p>Información electoral presentada con contexto, identificación del estudio y ficha técnica.</p></article><article class="feature"><h3>Percepción ciudadana</h3><p>Estudios sobre gestión pública, necesidades locales y opinión de la comunidad.</p></article></div></div></section>
-<section class="catalog" id="encuestas"><div class="wrap"><div class="heading"><small>Biblioteca de estudios</small><h2>Encuestas y resultados</h2><p>Esta sección se alimentará con los informes verificados que se incorporen al portal.</p></div><div class="cards"><article class="card"><img src="https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=800&q=80" alt="Montañas"><div><span class="tag">Cundinamarca</span><h3>Próximamente: estudios municipales</h3><p>Publicaremos aquí los resultados, documentos y fichas técnicas disponibles.</p></div></article><article class="card"><img src="https://images.unsplash.com/photo-1519608487953-e999c86e7455?auto=format&fit=crop&w=800&q=80" alt="Paisaje urbano"><div><span class="tag">Opinión pública</span><h3>Próximamente: percepción ciudadana</h3><p>Los estudios se organizarán por territorio y categoría temática.</p></div></article><article class="card"><img src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=800&q=80" alt="Espacio de trabajo"><div><span class="tag">Documentos</span><h3>Informes y fichas técnicas</h3><p>El acceso a documentos completos tendrá un proceso de verificación y autorización.</p></div></article></div><p class="note">Aviso: esta versión inicial no contiene resultados reales ni permite descargar informes. Los contenidos de demostración no representan mediciones ni preferencias electorales.</p></div></section>
-<section id="metodologia"><div class="wrap"><div class="heading"><small>Compromiso editorial</small><h2>Información con contexto y transparencia</h2></div><div class="features"><article class="feature"><h3>Ficha técnica</h3><p>Las publicaciones deberán identificar universo, muestra, margen de error, nivel de confianza, fechas y metodología, según corresponda.</p></article><article class="feature"><h3>Protección de datos</h3><p>Los datos personales se tratarán con autorización, finalidad informada y medidas de seguridad.</p></article><article class="feature"><h3>Independencia</h3><p>Portal informativo independiente. La publicación de un estudio no implica respaldo a partidos o candidaturas.</p></article></div></div></section>
-<section><div class="wrap"><div class="banner"><div><h2>La opinión también construye país.</h2><p>Consulta estudios, conoce sus metodologías y accede a sus documentos.</p></div><a class="btn" href="#encuestas">Ver biblioteca</a></div></div></section></main>
-<footer><div class="wrap"><div><b>RESULTADOS DE ENCUESTAS COLOMBIA</b><br>Portal informativo independiente.</div><div>© 2026 · Los estudios publicados deberán identificar su responsable y condiciones metodológicas.</div></div></footer>
+<header><div class="wrap nav"><div class="brand">RESULTADOS DE ENCUESTAS COLOMBIA</div><div class="nav-note">Consulta por municipio</div></div></header>
+<section class="hero"><div class="wrap"><div class="eyebrow">Estudios · Territorio · Información</div><h1>Resultados organizados<br>por municipio.</h1><p>Explora los estudios disponibles y consulta sus resultados de manera clara y sencilla. Cada publicación contará con fecha y una ficha metodológica breve.</p></div></section>
+<main><div class="wrap"><div class="heading"><small>Biblioteca municipal</small><h2>Municipios disponibles</h2><p>Selecciona un municipio para abrir su página de resultados.</p></div>
+<div id="municipios" class="grid">
+<article class="card"><div class="region">Cundinamarca</div><h3>Chía</h3><p>Estudio municipal. Página en preparación; los resultados se incorporarán cuando estén autorizados para publicación.</p><a href="municipio.html?m=chia">Abrir página del municipio →</a></article>
+<article class="card"><div class="region">Cundinamarca</div><h3>Tabio</h3><p>Estudio municipal. Página en preparación; los resultados se incorporarán cuando estén autorizados para publicación.</p><a href="municipio.html?m=tabio">Abrir página del municipio →</a></article>
+</div>
+<div class="empty"><strong>Nota:</strong> Las páginas municipales pueden prepararse antes de incorporar resultados. Esta versión no incluye datos de encuestas ni gráficos con cifras reales.</div>
+</div></main>
+<footer><div class="wrap"><div><strong>Resultados de Encuestas Colombia</strong><br>Portal de consulta municipal</div><div>Las publicaciones deberán incluir contexto y ficha metodológica.</div></div></footer>
 </body></html>
