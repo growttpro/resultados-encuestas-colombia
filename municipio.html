@@ -35,10 +35,10 @@ const key=(params.get('m')||'').toLowerCase();
 const places={
  chia:{name:'Chía',department:'Cundinamarca',theme:{green:'#15513f',gold:'#d9ad50',soft:'#eaf2ed',footer:'#103b2e'}},
  tabio:{name:'Tabio',department:'Cundinamarca',theme:{green:'#244b78',gold:'#e0b45e',soft:'#eaf0f7',footer:'#173451'}},
- zipaquira:{name:'Zipaquirá',department:'Cundinamarca',theme:{green:'#6b3c68',gold:'#d9b66c',soft:'#f3eaf2',footer:'#472743'}},
- cota:{name:'Cota',department:'Cundinamarca',theme:{green:'#8a4b25',gold:'#e5bb66',soft:'#f7eee5',footer:'#5c321b'}},
  tenjo:{name:'Tenjo',department:'Cundinamarca',theme:{green:'#3e6840',gold:'#d9ad50',soft:'#edf3e9',footer:'#29472b'}},
- ubate:{name:'Ubaté',department:'Cundinamarca',theme:{green:'#285e68',gold:'#e0bd66',soft:'#e8f2f3',footer:'#194149'}}
+ zipaquira:{name:'Zipaquirá',department:'Cundinamarca',theme:{green:'#6b3c68',gold:'#d9b66c',soft:'#f3eaf2',footer:'#472743'}},
+ sopo:{name:'Sopó',department:'Cundinamarca',theme:{green:'#285e68',gold:'#e0bd66',soft:'#e8f2f3',footer:'#194149'}},
+ cajica:{name:'Cajicá',department:'Cundinamarca',theme:{green:'#8a4b25',gold:'#e5bb66',soft:'#f7eee5',footer:'#5c321b'}}
 };
 const place=places[key]||{name:'Municipio',department:'Colombia',theme:places.chia.theme};
 document.documentElement.style.setProperty('--green',place.theme.green);
