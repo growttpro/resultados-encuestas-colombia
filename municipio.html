@@ -55,6 +55,40 @@ document.documentElement.style.setProperty('--soft',place.soft);
 document.documentElement.style.setProperty('--footer',place.footer);
 document.getElementById('municipio').textContent=place.name;
 document.title=place.name+' | Resultados de Encuestas Colombia';
-/* Incorporar datos aprobados en el objeto de cada municipio antes de publicarlos. */
+const studies={
+ tenjo:{
+  title:'Intención de voto para Alcaldía',
+  subtitle:'Resultados presentados sobre una base de 400 respuestas.',
+  date:'No suministrada',
+  sample:'400 respuestas',
+  type:'Intención de voto · Alcaldía',
+  methodology:'Información metodológica pendiente',
+  results:[
+   {name:'No sabe / No responde',votes:113,pct:28.2,color:'#e87900'},
+   {name:'Daniel Cárdenas',votes:107,pct:26.8,color:'#2864a5'},
+   {name:'William Vega',votes:73,pct:18.2,color:'#16856e'},
+   {name:'Jeison Chivara',votes:24,pct:6.0,color:'#8b56a3'},
+   {name:'Gabriel Gómez',votes:19,pct:4.8,color:'#c4484c'},
+   {name:'Daniel Gutiérrez',votes:18,pct:4.5,color:'#b18a19'},
+   {name:'Julieta Rodríguez',votes:16,pct:4.0,color:'#27858e'},
+   {name:'Santiago Rivas',votes:15,pct:3.8,color:'#79604b'},
+   {name:'Oswaldo Chacón',votes:11,pct:2.8,color:'#cf5c91'},
+   {name:'Numael González',votes:4,pct:1.0,color:'#596579'}
+  ]
+ }
+};
+const study=studies[key];
+if(study){
+ document.getElementById('chartTitle').textContent=study.title;
+ document.getElementById('chartSubtitle').textContent=study.subtitle;
+ document.getElementById('studyDate').textContent=study.date;
+ document.getElementById('sampleSize').textContent=study.sample;
+ document.getElementById('studyType').textContent=study.type;
+ document.getElementById('methodology').textContent=study.methodology;
+ const chart=document.getElementById('chart');
+ chart.className='chart-list';
+ chart.innerHTML=study.results.map(r=>'<div class="chart-row"><div class="chart-name">'+r.name+'</div><div class="track"><div class="bar" style="width:'+r.pct+'%;background:'+r.color+'"></div></div><div class="chart-value">'+r.votes+' · '+r.pct.toFixed(1).replace(".",",")+'%</div></div>').join('');
+}
+
 </script>
 </body></html>
